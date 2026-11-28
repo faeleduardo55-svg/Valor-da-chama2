@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valor da Chama</title>
+<style>
+:root{--bg:#f4f1ec;--sf:#fff;--tx:#1b1f24;--mu:#5d6670;--ln:#d9d4cb;--ac:#c2410c;--ac2:#0f766e;--glow:rgba(194,65,12,.10);--grid:rgba(27,31,36,.045);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1218;--sf:#141c25;--tx:#e8ecef;--mu:#93a0ad;--ln:#243140;--ac:#f59e3b;--ac2:#3ec9b0;--glow:rgba(245,158,59,.14);--grid:rgba(255,255,255,.035);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1218;--sf:#141c25;--tx:#e8ecef;--mu:#93a0ad;--ln:#243140;--ac:#f59e3b;--ac2:#3ec9b0;--glow:rgba(245,158,59,.14);--grid:rgba(255,255,255,.035);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 70% 40% at 50% 108%,var(--glow),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;background-attachment:fixed;color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font:600 clamp(26px,5vw,38px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.01em}
+h1 span{color:var(--ac)}
+.sub{color:var(--mu);max-width:62ch;margin:0 0 22px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 22px}.ctx div{border:1px solid var(--ln);border-radius:10px;padding:11px 13px;background:var(--sf);font-size:12px;color:var(--mu)}.ctx b{display:block;font:600 20px/1.2 Georgia,serif;color:var(--ac)}.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-size:13px;color:var(--mu)}.how span{border:1px solid var(--ln);border-radius:20px;padding:5px 12px}.how b{color:var(--tx)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--ln)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mu);padding:10px 14px;font:inherit;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+label small{opacity:.8}
+input,select{background:transparent;color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px 9px;font:inherit;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#101418}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn{color:#fff}}
+.link{background:none;border:0;color:var(--mu);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+details summary{cursor:pointer;color:var(--mu);font-size:13px;margin:4px 0 12px}
+.empty{color:var(--mu);text-align:center;padding:30px 10px;border:1px dashed var(--ln);border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi b{display:block;font:600 22px/1.2 Georgia,serif}
+.kpi span{font-size:12px;color:var(--mu)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{background:none;border:1px solid var(--ln);color:var(--mu);border-radius:20px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--ac);color:var(--tx)}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:4px 12px}
+.rk{font:600 22px Georgia,serif;color:var(--ac)}
+.opt h3{margin:0;font-size:16px}
+.opt p{margin:2px 0 10px;color:var(--mu);font-size:13px}
+.m{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;grid-column:2}
+.m div{font-size:12px;color:var(--mu)}.m b{display:block;color:var(--tx);font-size:14px}
+.miss{grid-column:2;font-size:12px;color:var(--ac);margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) 1fr 74px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ac2)}
+.bar em{font-style:normal;text-align:right;color:var(--mu)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}
+.note{font-size:12px;color:var(--mu);margin-top:10px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Valor da <span>Chama</span></h1>
+<p class="sub">Do gás queimado ao gás com destino. Cada metro cúbico queimado é uma decisão por tomar. Esta ferramenta de campo calcula o melhor destino para o gás associado, regista cada queima como um passivo económico e climático, e mostra que causa operacional deve ser eliminada primeiro.</p>
+<div class="ctx"><div><b>167 bcm</b>de gás queimado no mundo em 2025</div><div><b>US$ 54 mil milhões</b>de gás desperdiçado, em valor estimado</div><div><b>1,7 bcm</b>queimados em Angola em 2022, em 53 pontos</div><div><b>2030</b>meta: fim da queima de rotina</div></div>
+<div class="how"><span><b>1</b> Indique o gás</span><span><b>2</b> Veja o melhor destino</span><span><b>3</b> Registe cada queima</span><span><b>4</b> Elimine a causa dominante</span></div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">Decisor de destino</button>
+<button role="tab" id="t2" aria-selected="false">Livro de Queima</button>
+</div>
+
+<section id="p1">
+<div class="card"><h2>Gás e local</h2><div class="grid" id="fg"></div>
+<details><summary>Pressupostos editáveis</summary><div class="grid" id="fa"></div></details>
+<div class="note" id="norm"></div></div>
+<div id="res"></div>
+</section>
+
+<section id="p2" hidden>
+<div class="card"><h2>Registar evento</h2>
+<div class="grid">
+<label>Data<input type="date" id="ld"></label>
+<label>Tipo<select id="lt"><option value="f">Queima (tocha)</option><option value="v">Ventilação</option></select></label>
+<label>Volume<small>mil Sm³</small><input type="number" min="0" step="any" id="lv"></label>
+<label>Causa<select id="lc"></select></label>
+</div>
+<p><button class="btn" id="la">Adicionar ao livro</button></p>
+<div class="note">As emissões e o valor de cada evento usam a composição e o preço indicados no Decisor.</div></div>
+<div id="lr"></div>
+</section>
+</main>
+<script>
+const F=[['q','Caudal queimado','mil Sm³/dia','Gás'],['c1','Metano (CH₄)','mol %','Gás'],['c2','Etano (C₂H₆)','mol %','Gás'],['c3','Propano (C₃H₈)','mol %','Gás'],['c4','Butanos e mais pesados','mol %','Gás'],['co2','CO₂','mol %','Gás'],['n2','N₂ e outros','mol %','Gás'],
+['km','Distância ao ponto de recolha','km','Local'],['kw','Procura eléctrica local','kW','Local'],
+['pg','Preço do gás','$/MMBtu','Mercado'],['pd','Preço do diesel','$/L','Mercado'],['pc','Preço do carbono','$/tCO₂e','Mercado'],['pr','Valor da reinjecção','$/Sm³','Mercado'],
+['x1','Capex gasoduto','$/km','Capex'],['x2','Capex geração eléctrica','$/kW','Capex'],['x3','Capex reinjecção','$ total','Capex'],['x4','Capex GNL/GNC modular','$ por mil Sm³/dia','Capex']];
+const A=[['eta','Eficiência de combustão da tocha','%',98],['gwp','GWP do metano (100 anos)','',28],['ee','Eficiência eléctrica dos motores','%',35],['dl','Rendimento do gerador a diesel','kWh/L',3.5],['df','Emissão do diesel','kg CO₂/L',2.68],['kc','Energia de compressão','kWh/Sm³',0.3],['kf','Emissão da energia de compressão','kg CO₂e/kWh',0.6],['fl','Gás consumido no GNL/GNC','%',12]];
+const CAUSES=['Manutenção programada','Paragem não planeada','Excesso de produção','Sem infraestrutura de recolha','Segurança ou emergência','Outra'];
+const LHV=[33.9,60.4,86.4,112.4],NM=42.29,MMB=0.000947817,KWH=0.277778;
+let S={v:{},led:[],obj:'eq'};
+try{const r=localStorage.getItem('vdc');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('vdc',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('pt-PT',{maximumFractionDigits:d}):'n/d';
+const num=id=>{const x=parseFloat(S.v[id]);return Number.isFinite(x)?x:NaN};
+const par=id=>{const x=num(id);return Number.isFinite(x)?x:A.find(a=>a[0]===id)[3]};
+
+function build(){
+ const groups={};F.forEach(f=>{(groups[f[3]]=groups[f[3]]||[]).push(f)});
+ $('fg').innerHTML=F.map(f=>`<label>${f[1]}<small>${f[2]}</small><input type="number" min="0" step="any" data-k="${f[0]}" value="${S.v[f[0]]??''}"></label>`).join('');
+ $('fa').innerHTML=A.map(a=>`<label>${a[1]}<small>${a[2]}</small><input type="number" min="0" step="any" data-k="${a[0]}" placeholder="${a[3]}" value="${S.v[a[0]]??''}"></label>`).join('');
+ document.querySelectorAll('[data-k]').forEach(i=>i.addEventListener('input',()=>{S.v[i.dataset.k]=i.value;save();render()}));
+ $('lc').innerHTML=CAUSES.map(c=>`<option>${c}</option>`).join('');
+ $('ld').value=new Date().toISOString().slice(0,10);
+}
+function comp(){
+ const v=['c1','c2','c3','c4','co2','n2'].map(k=>{const x=num(k);return Number.isFinite(x)?x:0});
+ const s=v.reduce((a,b)=>a+b,0);
+ if(!(num('c1')>0)||s<=0)return null;
+ return {x:v.map(a=>a/s),sum:s};
+}
+function lhv(x){return x[0]*LHV[0]+x[1]*LHV[1]+x[2]*LHV[2]+x[3]*LHV[3]}
+function kgSm3(x,vent){
+ const eta=par('eta')/100,g=par('gwp');
+ const c=NM*(x[0]+2*x[1]+3*x[2]+4*x[3]);
+ const un=vent?1:1-eta;
+ const co2in=NM*x[4]*44.01;
+ return (c*(1-un)*44.01+c*un*16.04*g+co2in)/1000;
+}
+function slipSm3(x){return NM*(x[0]+2*x[1]+3*x[2]+4*x[3])*(1-par('eta')/100)*16.04*par('gwp')/1000}
+
+function options(x,q){
+ const L=lhv(x),e=q*L*MMB,s=slipSm3(x),b=kgSm3(x,false);
+ const pg=num('pg'),pd=num('pd'),pc=Number.isFinite(num('pc'))?num('pc'):0,pr=Number.isFinite(num('pr'))?num('pr'):0;
+ const dl=par('dl'),df=par('df'),ee=par('ee')/100,kc=par('kc'),kf=par('kf'),fl=par('fl')/100;
+ const out=[];
+ // A: eléctrica
+ {const kw=num('kw'),miss=[];
+  let kwh=NaN,share=NaN,avoid=NaN,rev=NaN,capex=NaN;
+  if(kw>0){kwh=Math.min(q*L*KWH*ee,kw*24);share=kwh/(L*KWH*ee)/q;avoid=(share*q*s*365+kwh/dl*df*365)/1000;
+   if(pd>0)rev=kwh/dl*pd;else miss.push('preço do diesel');
+   if(num('x2')>=0)capex=kwh/24*num('x2');else miss.push('capex de geração');
+  }else miss.push('procura eléctrica local');
+  out.push({n:'Geração eléctrica no local',d:'O gás alimenta motores e substitui o diesel das centrais do campo.',share,avoid,rev,opex:0,capex,miss});}
+ // B: gasoduto
+ {const miss=[];let rev=NaN,capex=NaN;
+  if(pg>=0)rev=e*pg;else miss.push('preço do gás');
+  if(num('km')>=0&&num('x1')>=0)capex=num('km')*num('x1');else miss.push('distância e capex do gasoduto');
+  out.push({n:'Ligação a rede de recolha',d:'Gasoduto até ao ponto de recolha mais próximo e venda do gás.',share:1,avoid:q*s*365/1000,rev,opex:0,capex,miss});}
+ // C: reinjecção
+ {const miss=[];let opex=NaN,capex=NaN;
+  if(pd>0)opex=q*kc*(pd/dl);else miss.push('preço do diesel');
+  if(num('x3')>=0)capex=num('x3');else miss.push('capex de reinjecção');
+  out.push({n:'Reinjecção no reservatório',d:'Compressão e reinjecção. O gás fica guardado e não é queimado.',share:1,avoid:q*(b-kc*kf)*365/1000,rev:q*pr,opex,capex,miss,note:pr?'':'Sem valor atribuído à reinjecção'});}
+ // D: GNL/GNC
+ {const miss=[];let rev=NaN,capex=NaN;
+  if(pg>=0)rev=e*(1-fl)*pg;else miss.push('preço do gás');
+  if(num('x4')>=0)capex=q/1000*num('x4');else miss.push('capex GNL/GNC');
+  out.push({n:'GNL ou GNC modular',d:'Unidade compacta que converte o gás em produto transportável.',share:1,avoid:q*s*365/1000,rev,opex:0,capex,miss});}
+ out.forEach(o=>{
+  const car=o.avoid*pc;
+  o.net=(Number.isFinite(o.rev)&&Number.isFinite(o.opex))?(o.rev-o.opex)*365+car:NaN;
+  o.pay=(Number.isFinite(o.capex)&&o.net>0)?o.capex/o.net:NaN;
+ });
+ return {out,L,e,b,s};
+}
+function rank(out,obj){
+ const mA=Math.max(...out.map(o=>o.avoid),1e-9),mN=Math.max(...out.map(o=>Number.isFinite(o.net)?o.net:0),1e-9);
+ const sc=o=>obj==='ret'?(Number.isFinite(o.net)?o.net:-Infinity):obj==='cli'?o.avoid:0.5*o.avoid/mA+0.5*(Number.isFinite(o.net)?Math.max(0,o.net)/mN:0);
+ return out.slice().sort((a,b)=>sc(b)-sc(a));
+}
+
+function render(){
+ const c=comp(),q=num('q');
+ $('norm').textContent=c&&Math.abs(c.sum-100)>0.5?`A composição soma ${fmt(c.sum,1)} mol % e foi normalizada para 100 %.`:'';
+ if(!c||!(q>0)){$('res').innerHTML='<div class="empty">Indique o caudal e a composição do gás (mínimo, o metano) para obter o destino recomendado.</div>';renderLedger();return}
+ const {out,L,e,b}=options(c.x,q),pg=num('pg');
+ const base=q*b*365/1000;
+ const ranked=rank(out,S.obj);
+ let h=`<div class="card"><h2>Custo de não fazer nada</h2><div class="kpis">
+ <div class="kpi"><b>${fmt(L,1)} MJ/Sm³</b><span>Poder calorífico inferior</span></div>
+ <div class="kpi"><b>${fmt(e,1)} MMBtu/dia</b><span>Energia queimada</span></div>
+ <div class="kpi"><b>${pg>=0?'$ '+fmt(e*pg*365):'n/d'}</b><span>Valor anual do gás queimado</span></div>
+ <div class="kpi"><b>${fmt(base)} tCO₂e/ano</b><span>Emissões da queima</span></div></div></div>
+ <div class="seg">${[['eq','Equilíbrio'],['ret','Retorno económico'],['cli','Redução de emissões']].map(o=>`<button data-o="${o[0]}" aria-pressed="${S.obj===o[0]}">${o[1]}</button>`).join('')}</div>`;
+ ranked.forEach((o,i)=>{
+  h+=`<div class="card opt"><div class="rk">${i+1}</div><div><h3>${o.n}</h3><p>${o.d}</p></div>
+  <div class="m"><div>Resultado líquido<b>${Number.isFinite(o.net)?'$ '+fmt(o.net)+'/ano':'n/d'}</b></div>
+  <div>Capex<b>${Number.isFinite(o.capex)?'$ '+fmt(o.capex):'n/d'}</b></div>
+  <div>Retorno<b>${Number.isFinite(o.pay)?fmt(o.pay,1)+' anos':'n/d'}</b></div>
+  <div>CO₂e evitado<b>${fmt(o.avoid)} t/ano</b></div>
+  <div>Gás aproveitado<b>${Number.isFinite(o.share)?fmt(o.share*100)+' %':'n/d'}</b></div></div>
+  ${o.miss.length?`<div class="miss">Faltam dados para o cálculo económico: ${o.miss.join(', ')}.</div>`:''}${o.note?`<div class="miss">${o.note}.</div>`:''}</div>`;
+ });
+ h+='<div class="note">Emissões evitadas: nas opções que aproveitam o gás, o ganho vem da metano que deixa de escapar pela combustão incompleta da tocha e, na geração local, do diesel substituído. Na reinjecção, evita-se toda a combustão, descontada a energia de compressão. Poder calorífico a 15 °C, valores por Sm³.</div>';
+ $('res').innerHTML=h;
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.obj=b.dataset.o;save();render()});
+ renderLedger();
+}
+
+function renderLedger(){
+ const c=comp(),pg=num('pg'),L=c?lhv(c.x):NaN;
+ if(!S.led.length){$('lr').innerHTML='<div class="empty">Ainda não há eventos registados.</div>';return}
+ const ev=S.led.map(l=>{const v=l.vol*1000;return {...l,e:c?v*L*MMB:NaN,co2:c?v*kgSm3(c.x,l.t==='v')/1000:NaN}});
+ const tot=k=>ev.reduce((a,b)=>a+(Number.isFinite(b[k])?b[k]:0),0);
+ const byC={};ev.forEach(l=>{const o=byC[l.c]=byC[l.c]||{vol:0,co2:0,e:0};o.vol+=l.vol;o.co2+=l.co2||0;o.e+=l.e||0});
+ const key=c?'co2':'vol';
+ const rows=Object.entries(byC).sort((a,b)=>b[1][key]-a[1][key]);
+ const mx=rows[0][1][key]||1,T=rows.reduce((a,r)=>a+r[1][key],0)||1;
+ let h=`<div class="card"><h2>Balanço do livro</h2><div class="kpis">
+ <div class="kpi"><b>${fmt(tot('vol'),1)} mil Sm³</b><span>Volume registado</span></div>
+ <div class="kpi"><b>${c?fmt(tot('e'))+' MMBtu':'n/d'}</b><span>Energia perdida</span></div>
+ <div class="kpi"><b>${c&&pg>=0?'$ '+fmt(tot('e')*pg):'n/d'}</b><span>Valor perdido</span></div>
+ <div class="kpi"><b>${c?fmt(tot('co2'),1)+' tCO₂e':'n/d'}</b><span>Emissões</span></div></div></div>
+ <div class="card"><h2>Causas por ${c?'emissões':'volume'}</h2>${rows.map(r=>`<div class="bar"><span>${r[0]}</span><span><i style="width:${r[1][key]/mx*100}%"></i></span><em>${fmt(r[1][key]/T*100)} %</em></div>`).join('')}
+ <div class="note">Prioridade de intervenção: <b>${rows[0][0]}</b>, responsável por ${fmt(rows[0][1][key]/T*100)} % ${c?'das emissões registadas':'do volume registado'}.${!c?' Preencha a composição do gás no Decisor para ver emissões e valor.':''}</div></div>
+ <div class="card"><h2>Eventos</h2><div class="scroll">${ev.slice().reverse().map(l=>`<div class="row"><span>${l.d} · ${l.t==='v'?'Ventilação':'Queima'} · ${fmt(l.vol,1)} mil Sm³ · ${l.c}</span><button class="link" data-r="${l.id}">Remover</button></div>`).join('')}</div></div>`;
+ $('lr').innerHTML=h;
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.led=S.led.filter(l=>l.id!==+b.dataset.r);save();renderLedger()});
+}
+$('la').onclick=()=>{
+ const v=parseFloat($('lv').value);if(!(v>0)||!$('ld').value){$('lv').focus();return}
+ S.led.push({id:Date.now(),d:$('ld').value,t:$('lt').value,vol:v,c:$('lc').value});
+ $('lv').value='';save();renderLedger();
+};
+[['t1','p1'],['t2','p2']].forEach(([t,p])=>$(t).onclick=()=>{
+ ['t1','t2'].forEach(x=>$(x).setAttribute('aria-selected',x===t));
+ $('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2';
+});
+build();render();
+</script>
+</body>
+</html>
